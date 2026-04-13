@@ -15,11 +15,11 @@ class ItemViewModel : ViewModel() {
 
     private fun getSampleItems(): List<Item> {
         return listOf(
-            Item(1, "Bohemian Rhapsody", "Queen", "Rock"),
-            Item(2, "Shape of You", "Ed Sheeran", "Pop"),
+            Item(1, "Thunderstruck", "AC/DC", "Rock", "Thunderstruck is a high-energy rock anthem by AC/DC, known for its electrifying guitar riff, powerful vocals, and lyrics depicting overwhelming excitement and wild experiences."),
+            Item(2, "Time", "Creed", "Rock", "A pop song with dancehall and tropical house influences, focusing on the formation of a relationship."),
             Item(3, "Lose Yourself", "Eminem", "Hip Hop"),
-            Item(4, "Take Five", "Dave Brubeck", "Jazz"),
-            Item(5, "Blinding Lights", "The Weeknd", "Pop")
+            Item(4, "Lose Control", "Teddy Swims", "Pop"),
+            Item(5, "At Last", "Etta James", "R&B")
         )
     }
 
@@ -47,6 +47,12 @@ class ItemViewModel : ViewModel() {
 
     fun deleteItem(itemId: Int) {
         _items.value = _items.value.filter { it.id != itemId }
+    }
+
+    fun toggleFavorite(itemId: Int) {
+        _items.value = _items.value.map {
+            if (it.id == itemId) it.copy(isFavorite = !it.isFavorite) else it
+        }
     }
 
     fun clearError() {
