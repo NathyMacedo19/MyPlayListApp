@@ -42,7 +42,7 @@ class ItemViewModel : ViewModel() {
             artist = artist.trim(),
             genre = genre.trim()
         )
-        _items.value = _items.value + newItem
+        _items.value += newItem
     }
 
     fun deleteItem(itemId: Int) {
